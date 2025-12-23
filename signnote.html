@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notes App - Sign Out</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #0a1a2f, #000814);
+    color: #e0f7fa;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+body::before, body::after {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background-image:
+        radial-gradient(#4fc3f7 1px, transparent 1px),
+        radial-gradient(#90e0ef 1px, transparent 1px);
+    background-size: 80px 80px, 120px 120px;
+    animation: sparkle 30s linear infinite;
+    opacity: 0.25;
+    z-index: -1;
+}
+
+body::after {
+    animation-duration: 45s;
+    opacity: 0.15;
+}
+
+@keyframes sparkle {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-200px, -200px); }
+}
+
+.signout-container {
+    background: linear-gradient(145deg, #020b1c, #04142d);
+    padding: 40px 30px;
+    border-radius: 16px;
+    box-shadow: 0 0 25px rgba(79, 195, 247, 0.4), inset 0 0 12px rgba(0, 119, 182, 0.2);
+    max-width: 400px;
+    width: 90%;
+}
+
+.signout-container h1 {
+    font-size: 32px;
+    color: #4fc3f7;
+    text-shadow: 0 0 10px rgba(79, 195, 247, 0.9);
+}
+
+.signout-container p {
+    margin: 20px 0;
+    color: #bde6f3;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 12px rgba(79, 195, 247, 0.8);
+}
+
+.signout-btn {
+    background: linear-gradient(90deg, #cf6679, #f28a9d);
+    color: #000814;
+}
+
+.signout-btn:hover {
+    background: linear-gradient(90deg, #b00020, #e53935);
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(207, 102, 121, 0.9);
+}
+
+.cancel-btn {
+    background: linear-gradient(90deg, #0077b6, #4fc3f7);
+    color: #000814;
+}
+
+.cancel-btn:hover {
+    background: linear-gradient(90deg, #00a1dd, #90e0ef);
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(79, 195, 247, 0.9);
+}
+</style>
+</head>
+
+<body>
+<div class="signout-container">
+    <h1>Confirm Sign Out</h1>
+    <p>Are you sure you want to sign out of your account?</p>
+    <div>
+        <button class="signout-btn"><a href="C:\Users\DELL\.vscode\signnote.html">Sign Out</a></button>
+        <button class="cancel-btn">Cancel</button>
+    </div>
+</div>
+</body>
+</html>

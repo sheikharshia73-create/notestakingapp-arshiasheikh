@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notes App - Edit Note</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #0a1a2f, #000814);
+    color: #e0f7fa;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before, body::after {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background-image:
+        radial-gradient(#4fc3f7 1px, transparent 1px),
+        radial-gradient(#90e0ef 1px, transparent 1px);
+    background-size: 80px 80px, 120px 120px;
+    animation: sparkle 30s linear infinite;
+    opacity: 0.25;
+    z-index: -1;
+}
+
+body::after {
+    animation-duration: 45s;
+    opacity: 0.15;
+}
+
+@keyframes sparkle {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-200px, -200px); }
+}
+
+.header {
+    text-align: center;
+    padding: 40px 20px 20px;
+}
+
+.header h1 {
+    font-size: 32px;
+    color: #4fc3f7;
+    text-shadow: 0 0 10px rgba(79, 195, 247, 0.9);
+}
+
+.header p {
+    color: #bde6f3;
+}
+
+.edit-container {
+    max-width: 800px;
+    margin: 0 auto 40px auto;
+    background: linear-gradient(145deg, #020b1c, #04142d);
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 0 18px rgba(79, 195, 247, 0.3), inset 0 0 10px rgba(0, 119, 182, 0.2);
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #4fc3f7;
+}
+
+input[type="text"], textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #1e3a5f;
+    border-radius: 8px;
+    background-color: #020c1b;
+    color: #e0f7fa;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+input[type="text"]:focus, textarea:focus {
+    border-color: #4fc3f7;
+    outline: none;
+    box-shadow: 0 0 8px rgba(79, 195, 247, 0.8);
+}
+
+textarea {
+    height: 300px;
+    resize: vertical;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    background: linear-gradient(90deg, #0077b6, #4fc3f7);
+    color: #000814;
+    box-shadow: 0 0 12px rgba(79, 195, 247, 0.9);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 22px rgba(144, 224, 239, 1);
+}
+
+.cancel-btn {
+    background: linear-gradient(90deg, #cf6679, #f28a9d);
+    color: #000814;
+}
+
+.cancel-btn:hover {
+    background: linear-gradient(90deg, #b00020, #e53935);
+}
+
+.links {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.links a {
+    color: #90e0ef;
+    text-decoration: none;
+    margin: 0 12px;
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
+.navbar {
+    display: flex;
+    align-items: center;
+    padding: 14px 30px;
+    background: linear-gradient(90deg, #020b1c, #04142d);
+    box-shadow: 0 0 20px rgba(79, 195, 247, 0.4);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #4fc3f7;
+    text-shadow: 0 0 10px rgba(79, 195, 247, 0.9);
+    margin-right: 40px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #ccecf5;
+    font-size: 15px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.nav-links li a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: #4fc3f7;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+.nav-links li a:hover {
+    color: #4fc3f7;
+}
+
+.nav-links li a:hover::after {
+    width: 100%;
+}
+
+.logout-btn {
+    margin-left: auto;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #0077b6, #4fc3f7);
+    color: #000814;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(79, 195, 247, 0.9);
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(144, 224, 239, 1);
+}
+</style>
+</head>
+
+<body>
+    <nav class="navbar">
+    <div class="logo">Notes App</div>
+
+    <ul class="nav-links">
+        <li><a href="C:\Users\DELL\.vscode\notehome.html">Home</a></li>
+        <li><a href="C:\Users\DELL\.vscode\mynotesnote.html">My Notes</a></li>
+        <li><a href="C:\Users\DELL\.vscode\notesedits.html">Edit notes</a></li>
+        <li><a href="C:\Users\DELL\.vscode\trashnotes.html">Trash</a></li>
+        <li><a href="C:\Users\DELL\.vscode\settings.html">Settings</a></li>
+    </ul>
+
+    <button class="logout-btn">Logout</button>
+</nav>
+
+<div class="header">
+    <h1>Edit Note</h1>
+    <p>Update your note details below</p>
+</div>
+
+<div class="edit-container">
+    <form action="#" method="post">
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" value="Meeting Notes" required>
+
+        <label for="content">Content</label>
+        <textarea id="content" name="content" required>This is the full content of the note. You can edit it here. Discussed project timelines and assigned tasks to team members. Next steps include reviewing the budget and scheduling follow-up meetings.</textarea>
+
+        <label for="tags">Tags (comma-separated)</label>
+        <input type="text" id="tags" name="tags" value="work, meeting, project">
+
+        <div class="button-group">
+            <button type="submit">Save Changes</button>
+            <button type="button" class="cancel-btn">Cancel</button>
+        </div>
+    </form>
+</div>
+
+<div class="links">
+    <a href="C:\Users\DELL\.vscode\mynotesnote.html">Back to My Notes</a> | <a href="C:\Users\DELL\.vscode\studyplannote.html">Study Plans</a> | <a href="C:\Users\DELL\.vscode\settings.html">Settings</a>
+</div>
+
+</body>
+</html>

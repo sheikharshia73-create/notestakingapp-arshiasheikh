@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notes App - Study Plans</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #0a1a2f, #000814);
+    color: #e0f7fa;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before, body::after {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background-image:
+        radial-gradient(#4fc3f7 1px, transparent 1px),
+        radial-gradient(#90e0ef 1px, transparent 1px);
+    background-size: 80px 80px, 120px 120px;
+    animation: sparkle 30s linear infinite;
+    opacity: 0.25;
+    z-index: -1;
+}
+
+body::after {
+    animation-duration: 45s;
+    opacity: 0.15;
+}
+
+@keyframes sparkle {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-200px, -200px); }
+}
+
+.header {
+    text-align: center;
+    padding: 40px 20px 20px;
+}
+
+.header h1 {
+    font-size: 32px;
+    color: #4fc3f7;
+    text-shadow: 0 0 10px rgba(79, 195, 247, 0.9);
+}
+
+.header p {
+    color: #bde6f3;
+}
+
+.plan-container {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.plan-card {
+    background: linear-gradient(145deg, #020b1c, #04142d);
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 14px;
+    box-shadow:
+        0 0 18px rgba(79, 195, 247, 0.3),
+        inset 0 0 10px rgba(0, 119, 182, 0.2);
+    transition: 0.3s;
+}
+
+.plan-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px rgba(144, 224, 239, 0.9);
+}
+
+.plan-card h2 {
+    margin-top: 0;
+    color: #4fc3f7;
+}
+
+.plan-card p {
+    margin: 8px 0;
+    color: #ccecf5;
+}
+
+.progress-bar {
+    background-color: #0a1f33;
+    border-radius: 8px;
+    height: 12px;
+    margin: 12px 0;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0077b6, #90e0ef);
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(144, 224, 239, 0.9);
+}
+
+button {
+    margin-top: 12px;
+    padding: 10px 18px;
+    background: linear-gradient(90deg, #0096c7, #4fc3f7);
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #000814;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(79, 195, 247, 0.9);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 22px rgba(144, 224, 239, 1);
+}
+
+.add-plan {
+    text-align: center;
+    margin-top: 35px;
+}
+
+.links {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.links a {
+    color: #90e0ef;
+    text-decoration: none;
+    margin: 0 12px;
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
+.navbar {
+    display: flex;
+    align-items: center;
+    padding: 14px 30px;
+    background: linear-gradient(90deg, #020b1c, #04142d);
+    box-shadow: 0 0 20px rgba(79, 195, 247, 0.4);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #4fc3f7;
+    text-shadow: 0 0 10px rgba(79, 195, 247, 0.9);
+    margin-right: 40px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #ccecf5;
+    font-size: 15px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.nav-links li a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: #4fc3f7;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+.nav-links li a:hover {
+    color: #4fc3f7;
+}
+
+.nav-links li a:hover::after {
+    width: 100%;
+}
+
+.logout-btn {
+    margin-left: auto;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #0077b6, #4fc3f7);
+    color: #000814;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(79, 195, 247, 0.9);
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(144, 224, 239, 1);
+}
+</style>
+</head>
+
+<body>
+    <nav class="navbar">
+    <div class="logo">Notes App</div>
+
+    <ul class="nav-links">
+        <li><a href="C:\Users\DELL\.vscode\notehome.html">Home</a></li>
+        <li><a href="C:\Users\DELL\.vscode\mynotesnote.html">My Notes</a></li>
+        <li><a href="C:\Users\DELL\.vscode\notesedits.html">Edit notes</a></li>
+        <li><a href="C:\Users\DELL\.vscode\trashnotes.html">Trash</a></li>
+        <li><a href="C:\Users\DELL\.vscode\settings.html">Settings</a></li>
+    </ul>
+
+    <button class="logout-btn">Logout</button>
+</nav>
+
+<div class="header">
+    <h1>Study Plans</h1>
+    <p>Organize your learning goals and track progress</p>
+</div>
+
+<div class="plan-container">
+
+    <div class="plan-card">
+        <h2>Math Fundamentals</h2>
+        <p><strong>Goal:</strong> Master algebra basics</p>
+        <p><strong>Schedule:</strong> 2 hours daily, Mon–Fri</p>
+        <p><strong>Progress:</strong></p>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: 70%;"></div>
+        </div>
+        <p>70% Complete</p>
+        <button>Edit Plan</button>
+    </div>
+
+    <div class="plan-card">
+        <h2>History Review</h2>
+        <p><strong>Goal:</strong> Cover 20th-century events</p>
+        <p><strong>Schedule:</strong> 1 hour weekends</p>
+        <p><strong>Progress:</strong></p>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: 40%;"></div>
+        </div>
+        <p>40% Complete</p>
+        <button>Edit Plan</button>
+    </div>
+
+    <div class="add-plan">
+        <button>Add New Study Plan</button>
+    </div>
+
+</div>
+
+<div class="links">
+    <a href="C:\Users\DELL\.vscode\mynotesnote.html">Back to Notes</a> | <a href="C:\Users\DELL\.vscode\settings.html">Settings</a>
+</div>
+
+</body>
+</html>
